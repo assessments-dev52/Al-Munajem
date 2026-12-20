@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales Execution Mindset | Al Munajem Foods</title>
+<style>
+:root{
+  --green:#1F3D2B; --green2:#2E5E3F; --mid:#5B8A67; --light:#DCEBDF; --pale:#F1F7F2;
+  --gold:#D9A441; --ink:#1E2A22; --muted:#5F6F64; --red:#A8412F; --redpale:#FBEDEA; --line:#C9DCCD; --white:#fff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#F6F8F6;color:var(--ink);font-family:"Segoe UI",Calibri,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.5}
+header.top{background:var(--green);color:#fff;padding:14px 16px}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:12px;letter-spacing:2px;color:var(--gold);font-weight:700;text-transform:uppercase}
+.apptitle{font-family:Cambria,Georgia,serif;font-size:20px;font-weight:700;margin-top:2px}
+.who{font-size:13px;color:#CFE3D4;text-align:right;cursor:pointer}
+.who b{color:#fff}
+.wrap{max-width:820px;margin:0 auto}
+main{padding:18px 16px 60px}
+h1{font-family:Cambria,Georgia,serif;color:var(--green);font-size:26px;margin:4px 0 6px;line-height:1.25}
+h2{font-family:Cambria,Georgia,serif;color:var(--green);font-size:20px;margin:26px 0 10px}
+h3{font-size:16px;margin:0 0 6px;color:var(--green)}
+p.lead{color:var(--muted);margin:0 0 16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 14px}
+.banner{border-radius:10px;padding:12px 14px;margin:0 0 16px;font-size:14px}
+.banner.warn{background:var(--redpale);color:var(--red);border:1px solid #F0C9C0}
+.banner.ok{background:var(--light);color:var(--green);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+a.item{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .15s, box-shadow .15s}
+a.item:hover{border-color:var(--mid);box-shadow:0 2px 10px rgba(31,61,43,.08)}
+.num{flex:0 0 34px;height:34px;border-radius:50%;background:var(--green2);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+a.item.done .num{background:var(--gold);color:var(--green)}
+.item .t{font-weight:600;line-height:1.3}
+.item .s{font-size:12.5px;color:var(--muted);margin-top:3px}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.5px;padding:2px 8px;border-radius:20px;background:var(--light);color:var(--green2);margin-right:6px;text-transform:uppercase}
+.tag.poll{background:#FFF4DC;color:#8A6110}
+.tag.tool{background:#E6EEF8;color:#2C4E7A}
+.tag.team{background:var(--redpale);color:var(--red)}
+label.f{display:block;font-weight:600;margin:14px 0 6px}
+label.f small{font-weight:400;color:var(--muted)}
+input[type=text],input[type=number],select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--mid);outline-offset:1px}
+.q{padding:12px 0;border-top:1px solid #E7EEE8}
+.q:first-child{border-top:0}
+.q .qt{font-weight:600;margin-bottom:8px}
+.q .qt .qn{color:var(--muted);font-weight:700;margin-right:6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 0;min-width:44px;padding:9px 6px;border:1px solid var(--line);background:#fff;border-radius:8px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+.seg.opts button{flex:1 1 100%;text-align:left;padding:10px 12px}
+.seg button.on{background:var(--green2);border-color:var(--green2);color:#fff;font-weight:600}
+.scale-ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px}
+.missing{background:var(--redpale);border-radius:8px;padding-left:8px;padding-right:8px}
+.range{display:flex;align-items:center;gap:10px}
+.range input{flex:1;accent-color:var(--green2)}
+.range output{min-width:40px;text-align:center;font-weight:700;color:var(--green2);background:var(--light);border-radius:6px;padding:3px 6px}
+table.g{width:100%;border-collapse:collapse;font-size:14px}
+table.g th,table.g td{border:1px solid var(--line);padding:6px 8px;vertical-align:top}
+table.g th{background:var(--green2);color:#fff;text-align:left;font-weight:600}
+table.g td input,table.g td select{padding:6px 8px;font-size:14px}
+.scroll{overflow-x:auto}
+.btn{display:inline-block;font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;background:var(--gold);color:var(--green);text-decoration:none}
+.btn.secondary{background:var(--light);color:var(--green)}
+.btn:disabled{opacity:.6;cursor:wait}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.back{display:inline-block;margin-bottom:10px;color:var(--green2);text-decoration:none;font-weight:600;font-size:14px}
+.meta{font-size:13px;color:var(--muted);margin-bottom:12px}
+.result{background:var(--green);color:#fff;border-radius:12px;padding:18px}
+.result h3{color:var(--gold)}
+.result .big{font-family:Cambria,Georgia,serif;font-size:40px;font-weight:700;color:var(--gold);line-height:1.1}
+.result p{margin:6px 0}
+.result ul{margin:6px 0 0 18px;padding:0}
+.chartbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}
+.hint{font-size:13px;color:var(--muted)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.row2{grid-template-columns:1fr}.apptitle{font-size:17px}h1{font-size:22px}}
+footer{font-size:12px;color:var(--muted);text-align:center;padding:20px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div><div class="brand">Al Munajem Foods</div><div class="apptitle">Sales Execution Mindset</div></div>
+  <div class="who" id="whoBox" title="Change participant details"></div>
+</div></header>
+<main><div class="wrap" id="app"></div></main>
+<footer>Sales Execution Mindset · Workshop Assessments & Activities · Al Munajem Foods</footer>
+
+<script>
+/* ============================================================
+   1. SETUP: paste your Google Apps Script Web App URL here
+   ============================================================ */
+const SCRIPT_URL = "PASTE_YOUR_WEB_APP_URL_HERE";
+
+/* ============================================================
+   2. Participant lists
+   ============================================================ */
+const ROLES = ["Head of Sales", "Regional Sales Manager (RSM)", "Area Sales Manager (ASM)", "Key Account Manager (KAM)", "Sales Supervisor", "Other"];
+const REGIONS = ["Central", "Western", "Eastern", "Southern", "Northern", "Key Accounts / Modern Trade", "HoReCa / Foodservice", "Head Office"];
+const TEAMS = ["Team 1", "Team 2", "Team 3", "Team 4", "Team 5", "Team 6"];
+
+/* ============================================================
+   3. Assessments & activities
+   Field types: likert, choice, text, textarea, number, range,
+   yesgrid, selectgrid, scoregrid, rows
+   ============================================================ */
+const SELF15 = [
+  "Every priority in my area has one named owner, one metric and one date.",
+  "My team knows the three things that matter most this month, and could name them if asked.",
+  "I run a fixed weekly rhythm (Sunday commitments / Thursday close-out).",
+  "I track leading indicators (distribution, strike rate, lines per call), not only monthly sales.",
+  "I know my numeric distribution for my top 5 SKUs by region.",
+  "I spend at least 30% of my week in the field coaching, not only auditing.",
+  "My supervisors can decide on discounts and returns within clear limits, without calling me.",
+  "I have pre-planned responses for price wars, stock shortages and key account delistings.",
+  "Missed commitments in my team lead to a conversation within one week.",
+  "I manage price realization and margin, not only volume.",
+  "I get what I need from Supply Chain, Finance and Marketing without escalating.",
+  "My team's progress is visible on one simple dashboard that everyone sees.",
+  "I break the annual target into 90-day sprints with measurable milestones.",
+  "I review OOS, expiry and returns as seriously as I review sales.",
+  "When an initiative stalls, I diagnose why before pushing harder."
+];
+const LIK5 = ["Never", "Rarely", "Sometimes", "Often", "Always"];
+const poll = (n, session, qs) => ({ n: 0, id: "POLL" + n, short: "Poll " + n, title: "Live Poll " + n + ": " + session, type: "poll", desc: "Answer quickly and honestly. Results are shown live by the facilitator.", fields: qs.map((q, i) => ({ key: "q" + (i + 1), type: "choice", label: q[0], options: q[1] })) });
+
+const DEFS = [
+  // ---------------- DAY 1 ----------------
+  { group: "Day 1 · Building the Execution Engine" },
+  { id: "PRE", short: "Pre-Assessment", title: "Pre-Assessment: Where Do You Stand Today?", session: "Opening", type: "assessment", result: "self15",
+    desc: "15 statements, about 10 minutes. Rate how often each is true for you today. Be honest: only the facilitator sees individual results.",
+    fields: [{ key: "items", type: "likert", items: SELF15, scale: LIK5 }] },
+  poll(0, "Opening", [
+    ["What % of your week goes to the field or coaching?", ["< 20%", "20–40%", "40–60%", "> 60%"]],
+    ["The biggest reason sales plans fail in your region is:", ["Unrealistic targets", "Supply / stock issues", "Weak salesmen", "Weak follow-up by managers", "Competitor pricing"]],
+    ["In one or two words: why do sales plans die?", null]]),
+  { id: "GAP", short: "Gap Wall", title: "The Gap Wall", session: "Opening", type: "tool",
+    desc: "One initiative from the last 12 months that did not deliver as planned, and the real reason (not the official one).",
+    fields: [{ key: "initiative", type: "textarea", label: "The initiative that did not deliver" }, { key: "official", type: "text", label: "The official reason given", optional: true }, { key: "real", type: "textarea", label: "The real reason" },
+      { key: "killer", type: "choice", label: "Which execution killer was most present?", options: ["Target Dumping", "Priority Overload", "Report Theater", "Volume Addiction", "The Hero Manager", "Accountability Vacuum", "Analysis Paralysis"] }] },
+  { id: "XRAY", short: "Accountability X-Ray", title: "Accountability X-Ray", session: "Session 1", type: "tool",
+    desc: "List your top 3 priorities. For each, does it have ONE named owner, a SPECIFIC metric from the system, and a measurement DATE? A missing box = an accountability vacuum.",
+    fields: [{ key: "p", type: "rows", rows: 3, rowLabel: "Priority", cols: [
+      { key: "priority", label: "Priority", type: "text" }, { key: "owner", label: "One owner?", type: "select", options: ["Yes", "No"] },
+      { key: "metric", label: "Specific metric?", type: "select", options: ["Yes", "No"] }, { key: "date", label: "Date?", type: "select", options: ["Yes", "No"] }] }] },
+  poll(1, "Session 1", [
+    ["Which killer costs your region most today?", ["Target Dumping", "Priority Overload", "Report Theater", "Volume Addiction", "The Hero Manager", "Accountability Vacuum", "Analysis Paralysis"]],
+    ["When you got your 2026 target, you got:", ["A plan", "A number", "A number, and I built the plan myself"]],
+    ["How many of your top 3 priorities passed the X-Ray?", ["0", "1", "2", "3"]],
+    ["\"Month-end loading to wholesalers is sometimes necessary.\"", ["Agree", "Disagree", "Depends"]]]),
+  { id: "CARD", short: "Priority Card", title: "Sales Priority Card", session: "Session 2", type: "tool",
+    desc: "Complete one card for your most important 2027 priority. A priority without a \"Not doing\" isn't a priority.",
+    fields: [{ key: "priority", type: "text", label: "Priority" }, { key: "why", type: "text", label: "Why now?" }, { key: "owner", type: "text", label: "Owner (one name)" },
+      { key: "metric", type: "text", label: "Target metric (baseline → target)", ph: "e.g., Active Doux outlets: 2,100 → 2,700" },
+      { key: "leading", type: "textarea", label: "Leading indicators (weekly)" }, { key: "deadline", type: "text", label: "Deadline and checkpoints" },
+      { key: "resources", type: "text", label: "Resources needed", optional: true }, { key: "notdoing", type: "text", label: "NOT doing (the trade-off)" },
+      { key: "deps", type: "text", label: "Dependencies on other functions", optional: true },
+      { key: "peer", type: "choice", label: "Peer check: how many of 4 tests did your card pass? (system metric · one owner · real 'Not doing' · predictive leading indicators)", options: ["4 of 4", "3 of 4", "2 of 4", "1 or 0"] }] },
+  poll(2, "Session 2", [
+    ["Do you have a fixed weekly rhythm today?", ["Yes, fixed", "Irregular", "Monthly only", "No"]],
+    ["Your team's progress is visible to:", ["The team", "Only me", "Only head office", "Nobody really"]],
+    ["Your top priority is:", ["Execution-ready", "Almost", "Honestly, vague"]],
+    ["Which pillar is weakest in your team?", ["Clarity", "Rhythm", "Visibility"]]]),
+  { id: "SPRINT", short: "90-Day Sprint", title: "My 90-Day Sprint Planner", session: "Session 3", type: "tool",
+    desc: "Turn your 2027 target into a 90-day sprint, using your pre-work data.",
+    fields: [{ key: "annual", type: "text", label: "Annual goal (2027)" },
+      { key: "g", type: "rows", rows: 3, rowLabel: "Sprint goal", minRows: 1, cols: [{ key: "goal", label: "Sprint goal", type: "text" }, { key: "base", label: "Baseline", type: "text" }, { key: "target", label: "Target", type: "text" }, { key: "date", label: "Date", type: "text" }] },
+      { key: "m1", type: "text", label: "Month 1 milestone" }, { key: "m2", type: "text", label: "Month 2 milestone" }, { key: "m3", type: "text", label: "Month 3 milestone" },
+      { key: "weeks", type: "textarea", label: "Commitments for weeks 1–2" }, { key: "leading", type: "textarea", label: "Leading indicators to track weekly" },
+      { key: "it", type: "rows", rows: 3, rowLabel: "If-Then plan", minRows: 1, cols: [{ key: "if", label: "IF…", type: "text" }, { key: "then", label: "THEN…", type: "text" }, { key: "owner", label: "Owner", type: "text" }] },
+      { key: "evidence", type: "text", label: "The evidence that will decide Sprint 2" }] },
+  poll(3, "Session 3", [
+    ["Is your annual target broken into 90-day goals today?", ["Yes, formally", "In my head", "No"]],
+    ["Hardest period to execute in your region:", ["Pre-Ramadan", "Ramadan & Eid", "Hajj", "Summer", "Year-end"]],
+    ["Written If-Then plans in your team today:", ["0", "1–2", "3+"]],
+    ["Which obstacle hurts you most?", ["Competitor price", "Stock shortage", "Credit & collection", "Key account demands", "Staff turnover"]]]),
+  { id: "STORE", short: "Perfect Store Check", title: "Perfect Store Self-Check", session: "Session 4", type: "assessment", result: "store",
+    desc: "Estimate, for your region, the % of outlets that meet each Perfect Store standard today. Your best honest estimate is enough.",
+    fields: [{ key: "s", type: "scoregrid", min: 0, max: 100, step: 5, unit: "%", rows: [
+      "Availability: must-stock list 100% present", "Freezer purity: ≥ 90% own products", "Freezer temperature correct and clean", "Freshness: FIFO, no near-expiry on shelf",
+      "Shelf share: at least fair share", "Placement: hero SKUs at eye level", "Price: within agreed RRP range", "Visibility: current POSM in place"], cols: ["% of outlets"] },
+      { key: "weakest", type: "textarea", label: "One action to fix your weakest element in the next 30 days" }] },
+  poll(4, "Session 4", [
+    ["What % of your week do you actually spend in the field?", ["< 10%", "10–25%", "25–40%", "> 40%"]],
+    ["In the field with a salesman, you mostly:", ["Audit", "Sell for him", "Coach", "Visit customers alone"]],
+    ["What % of your freezers meet the purity standard today?", ["< 60%", "60–75%", "75–90%", "> 90%", "I don't know"]],
+    ["Weakest Perfect Store element in your region:", ["Availability", "Freshness", "Freezer purity", "Price", "Visibility"]]]),
+  { id: "COMMIT1", short: "Overnight Commitment", title: "Tonight's Commitment", session: "Day 1 Close", type: "tool",
+    desc: "One action in your region before 9:00 tomorrow. Message your team or supervisor tonight.",
+    fields: [{ key: "action", type: "textarea", label: "Before 9:00 tomorrow I will…" }, { key: "who", type: "text", label: "Who will I message about it?" }] },
+
+  // ---------------- DAY 2 ----------------
+  { group: "Day 2 · Leading, Measuring & Sustaining" },
+  { id: "CHECKIN", short: "Day 2 Check-in", title: "Day 2 Check-in: What Did You Do Last Night?", session: "Day 2 Opening", type: "poll",
+    desc: "Done, or not done?",
+    fields: [{ key: "status", type: "choice", label: "Your overnight commitment is:", options: ["Done", "Partly done", "Not done"] }, { key: "note", type: "text", label: "If not done: what got in the way?", optional: true }] },
+  { id: "DAM", short: "Decision Authority", title: "Decision Authority Matrix", session: "Session 5", type: "tool",
+    desc: "For your region, who should decide each item? Add the limit you would recommend (e.g., up to 2%, up to SAR 5,000, 15 days).",
+    fields: [{ key: "d", type: "selectgrid", options: ["Salesman", "Supervisor", "ASM", "RSM / HOS"], withLimit: true, rows: [
+      "Visit sequence, order suggestion", "Discount within approved band", "Discount above band (within trade budget)", "Discount below floor price",
+      "Near-expiry return / swap", "Large or recurring return", "Credit extension for an existing customer", "New key account agreement",
+      "Freezer placement (criteria met)", "Freezer placement (outside criteria)"] },
+      { key: "calls", type: "choice", label: "Approval calls / messages you receive per day today:", options: ["< 10", "10–30", "30–60", "60+"] },
+      { key: "handdown", type: "text", label: "The ONE decision I will hand down next week" }] },
+  { id: "LADDER", short: "Skill Ladder", title: "Skill Ladder: Team Map", session: "Session 5", type: "tool",
+    desc: "How many of your direct reports (or their salesmen) are at each level today?",
+    fields: [{ key: "l", type: "scoregrid", input: "number", min: 0, max: 200, step: 1, unit: "", rows: ["Level 1: Order Taker", "Level 2: Problem Solver", "Level 3: Outlet Developer", "Level 4: Territory Owner"], cols: ["Number of people"] },
+      { key: "next", type: "textarea", label: "Who is ready for the next level, and what is the one development action in the next 30 days?" }] },
+  poll(5, "Session 5", [
+    ["Approval calls / messages you receive per day:", ["< 10", "10–30", "30–60", "60+"]],
+    ["Your supervisors' decision limits are:", ["Written", "Verbal only", "Don't exist"]],
+    ["Honestly, you are more:", ["An enabler", "A bottleneck", "Both, depending on the day"]],
+    ["Most of your team is on:", ["Level 1", "Level 2", "Level 3", "Level 4"]]]),
+  { id: "INFLUENCE", short: "Influence Map", title: "Cross-Functional Influence Map", session: "Session 6", type: "tool",
+    desc: "Pick the 2 functions you most depend on. What do they value, what do you need, and what will you offer in return?",
+    fields: [{ key: "f", type: "rows", rows: 2, rowLabel: "Function", minRows: 1, cols: [
+      { key: "function", label: "Function", type: "select", options: ["Supply Chain / Procurement", "Logistics / Warehouse", "Finance / Credit Control", "Marketing / Trade Marketing", "Production partner (e.g., Balady)", "HR"] },
+      { key: "kpi", label: "What they are measured on", type: "text" }, { key: "need", label: "What I need", type: "text" }, { key: "offer", label: "What I offer in return", type: "text" }] },
+      { key: "commit", type: "textarea", label: "The mutual commitment I will propose this month" }] },
+  poll(6, "Session 6", [
+    ["Hardest function to get execution from:", ["Supply Chain", "Logistics", "Finance", "Marketing", "HR"]],
+    ["How accurate is your forecast to Supply Chain?", ["Within 10%", "10–20%", "> 20%", "I don't know"]],
+    ["When you need another function, you usually:", ["Email a request", "Escalate", "Build a mutual deal", "Do it yourself"]],
+    ["\"Sales is partly responsible for the supply problems it complains about.\"", ["Agree", "Disagree"]]]),
+  { id: "KPI", short: "KPI Tree", title: "My KPI Tree", session: "Session 7", type: "tool",
+    desc: "One lagging outcome for 2027, and 3–5 leading indicators that predict it.",
+    fields: [{ key: "lag", type: "text", label: "Lagging indicator (your ultimate 2027 outcome)" },
+      { key: "k", type: "rows", rows: 5, rowLabel: "Leading indicator", minRows: 3, cols: [
+        { key: "ind", label: "Leading indicator", type: "text" }, { key: "cur", label: "Current", type: "text" }, { key: "tgt", label: "Target", type: "text" },
+        { key: "src", label: "Source", type: "select", options: ["DMS", "ERP", "Handheld", "Audit", "Finance", "Other"] }, { key: "freq", label: "Frequency", type: "select", options: ["Daily", "Weekly", "Monthly"] }] },
+      { key: "test", type: "choice", label: "Without the monthly sales report, could you still run your region with these indicators?", options: ["Yes", "Partly", "Not yet"] }] },
+  poll(7, "Session 7", [
+    ["What % of your scorecard is leading indicators?", ["< 20%", "20–40%", "40–60%", "> 60%"]],
+    ["Do you know price realization vs. list, by route, this month?", ["Yes", "Roughly", "No"]],
+    ["Which indicator would help most if you could track it tomorrow?", ["Numeric distribution", "Strike rate", "OOS", "Price realization", "Freezer purity"]],
+    ["Your salesmen's incentive is mainly on:", ["Volume", "Value", "Volume + value + collection", "Something else"]]]),
+  poll(8, "Session 8", [
+    ["Your weekly meeting is:", ["Mostly updates", "50 / 50", "Mostly decisions"]],
+    ["When a supervisor misses a commitment, the conversation happens:", ["Same week", "Within a month", "At the appraisal", "Rarely"]],
+    ["Which do you tolerate most?", ["Missed commitments", "Activity over results", "Delayed decisions", "Month-end loading", "Top-performer exceptions"]]]),
+  { id: "STALL", short: "Stall Diagnostic", title: "Stall Diagnostic: Unstall It", session: "Session 9", type: "tool",
+    desc: "Pick one initiative in your region that is stuck.",
+    fields: [{ key: "init", type: "text", label: "Initiative" }, { key: "weeks", type: "number", label: "Weeks stalled", min: 0, max: 104 },
+      { key: "type", type: "choice", label: "Stall type", options: ["Scope creep", "Dependency", "Perfection", "Capability", "Priority", "Price", "Credit"] },
+      { key: "blocker", type: "textarea", label: "The real blocker" }, { key: "meanwhile", type: "text", label: "What we can execute while we wait" },
+      { key: "decision", type: "choice", label: "Decision", options: ["Push", "Reshape", "Kill"] }, { key: "action", type: "text", label: "One action next week (owner + date)" }] },
+  poll(9, "Session 9", [
+    ["Most common stall in your region?", ["Scope creep", "Dependency", "Perfection", "Capability", "Priority", "Price", "Credit"]],
+    ["Any initiative \"almost ready\" for more than 8 weeks?", ["Yes", "No"]],
+    ["Will you kill one of your current priorities after today?", ["Yes", "Maybe", "No"]]]),
+
+  // ---------------- SESSION 10 ----------------
+  { group: "Bonus Session 10 · Executing Your Strategy", note: "Live if time allows, otherwise in the online session." },
+  { id: "STATELIVE", short: "State It Live It", title: "Can We State It? Do We Live It?", session: "Session 10 · Block 2", type: "assessment", result: "statelive",
+    desc: "Score each dimension twice (1–5): how clearly we can STATE it, and how consistently we LIVE it in daily sales decisions.",
+    fields: [{ key: "sl", type: "scoregrid", min: 1, max: 5, step: 1, unit: "", seg: true, cols: ["State it", "Live it"], rows: [
+      "Way to play: how we create value for retail, wholesale, HoReCa and key accounts",
+      "Capabilities system: the 3–6 things we do better than any competitor",
+      "Product & service fit: our \"sweet spot\" portfolio by channel",
+      "Coherence: daily decisions on discounts, listings and credit pull in one direction"] },
+      { key: "action", type: "text", label: "One action that closes the widest gap within 90 days" }] },
+  { id: "LINKS", short: "Weakest Link", title: "Find Your Weakest Link", session: "Session 10 · Block 3", type: "assessment", result: "links",
+    desc: "Score each link of the alignment chain 1–5, with one piece of evidence. The chain is only as strong as its weakest link.",
+    fields: [{ key: "lk", type: "scoregrid", min: 1, max: 5, step: 1, unit: "", seg: true, evidence: true, cols: ["Score"], rows: [
+      "Link 1 · Purpose → Strategy: our sales strategy serves why the company exists",
+      "Link 2 · Strategy → Capability: our capabilities deliver the strategy",
+      "Link 3 · Capability → Resources: people, freezers, trucks and budget build those capabilities",
+      "Link 4 · Resources → Systems: targets, incentives and reviews get the best from our resources"] },
+      { key: "action", type: "text", label: "One action, one owner, one date for the weakest link" }] },
+  { id: "CAPS", short: "Capabilities Audit", title: "Sales Capabilities Audit", session: "Session 10 · Block 3", type: "assessment", result: "caps",
+    desc: "For your region, score each capability 0–10 on current PERFORMANCE and on IMPORTANCE to the 2027 strategy. Score with evidence, not opinion.",
+    fields: [{ key: "cap", type: "scoregrid", min: 0, max: 10, step: 1, unit: "", cols: ["Performance", "Importance"], rows: [
+      "Talent: skills and commitment to deliver the 2027 strategy", "Speed: fast on listings, price responses, new outlets, stock issues",
+      "Shared mindset & brand: customers and team see Al Munajem the same way", "Accountability: commitments and results truly matter",
+      "Collaboration: Sales, Supply Chain, Finance and Marketing work together", "Learning: good ideas spread across routes and branches",
+      "Leadership: managers know which results to deliver and how", "Customer connectivity: lasting, trusted relationships with priority customers",
+      "Strategic unity: everyone shares the same understanding of the strategy", "Innovation: in portfolio, channels, service and ways of selling",
+      "Efficiency: control of cost to serve (routes, drops, returns, credit)"], short: ["Talent", "Speed", "Shared mindset", "Accountability", "Collaboration", "Learning", "Leadership", "Customer connectivity", "Strategic unity", "Innovation", "Efficiency"] }] },
+  { id: "SCS", short: "Start Continue Stop", title: "Start / Continue / Stop", session: "Session 10 · Block 5", type: "tool",
+    desc: "Every START needs a STOP. Your team's capacity is not infinite.",
+    fields: [{ key: "x", type: "rows", rows: 3, fixedLabels: ["START", "CONTINUE", "STOP"], cols: [{ key: "init", label: "Initiative", type: "text" }, { key: "why", label: "Why", type: "text" }, { key: "owner", label: "Owner / date", type: "text" }] }] },
+  { id: "PAGE", short: "Strategy on a Page", title: "Your Region's Strategy on a Page", session: "Session 10", type: "team",
+    desc: "One submission per regional team. Bring it into the Capstone War Room.",
+    fields: [{ key: "play", type: "textarea", label: "Where we play: channels, brands and customers we focus on in 2027" }, { key: "win", type: "textarea", label: "How we win: the 2–3 advantages we will use" },
+      { key: "cap", type: "text", label: "The one capability we must strengthen" }, { key: "stop", type: "text", label: "What we stop: one habit and one initiative" },
+      { key: "brief", type: "textarea", label: "Our 3-minute briefing to the team (key message)" }, { key: "know", type: "text", label: "How we'll know: 3 leading indicators" }] },
+  poll(10, "Session 10", [
+    ["Could your salesmen name the company's top 3 priorities for 2027?", ["Yes, all", "Some", "Few", "Honestly, I don't know"]],
+    ["Which building block is weakest at Al Munajem today?", ["Communicating clearly", "Alignment & capabilities", "Managing initiatives", "Tracking & collaboration", "Adapting to change"]],
+    ["How many initiatives in your region should be stopped?", ["0", "1", "2–3", "4+"]],
+    ["Which metric in your area risks becoming the goal instead of the strategy?", ["Volume", "Outlet count", "Freezer count", "Visits", "Other"]]]),
+
+  // ---------------- CAPSTONE & CLOSE ----------------
+  { group: "Capstone & Closing" },
+  { id: "CAPSTONE", short: "Capstone One-Pager", title: "Capstone: Regional 90-Day Execution Plan", session: "Capstone", type: "team",
+    desc: "One submission per regional team, after the War Room stations.",
+    fields: [{ key: "gaps", type: "textarea", label: "1. Our 3 execution gaps" }, { key: "prio", type: "textarea", label: "2. Our 3 sprint priorities (owner / metric / date)" },
+      { key: "stop", type: "textarea", label: "3. What we will STOP doing" }, { key: "rhythm", type: "textarea", label: "4. Our weekly rhythm and dashboard" },
+      { key: "asks", type: "textarea", label: "5. What we need from other functions" }, { key: "risks", type: "textarea", label: "6. Top 3 risks + If-Then plans" },
+      { key: "number", type: "text", label: "7. The number we commit to on Day 90" }] },
+  { id: "PANEL", short: "Panel Scoring", title: "Capstone Panel Scoring", session: "Capstone", type: "assessment",
+    desc: "For panel members: score each team's presentation 1–5 on each criterion.",
+    fields: [{ key: "teamScored", type: "choice", label: "Team being scored", options: TEAMS },
+      { key: "sc", type: "scoregrid", min: 1, max: 5, step: 1, unit: "", seg: true, cols: ["Score"], rows: ["Specificity", "Realism", "Ownership", "Leading indicators", "Cross-functional thinking", "Courage (what they chose NOT to do)"] },
+      { key: "comment", type: "textarea", label: "One piece of feedback for the team", optional: true }] },
+  { id: "POST", short: "Post-Assessment", title: "Post-Assessment: Where Will You Stand Now?", session: "Closing", type: "assessment", result: "self15",
+    desc: "The same 15 statements as yesterday morning. Rate how often each WILL be true for you from next week, given what you committed to.",
+    fields: [{ key: "items", type: "likert", items: SELF15, scale: LIK5 }] },
+  { id: "PLAN", short: "30-60-90 Plan", title: "My Personal 30-60-90 Day Commitment", session: "Closing", type: "tool",
+    desc: "What you will install, stabilise and prove after the workshop.",
+    fields: [{ key: "d30", type: "textarea", label: "Days 1–30 (Install): my 2–3 actions" }, { key: "d60", type: "textarea", label: "Days 31–60 (Stabilise): my 2–3 actions" },
+      { key: "d90", type: "textarea", label: "Days 61–90 (Prove): my 2–3 actions" }, { key: "habit", type: "text", label: "One habit I will unlearn" },
+      { key: "partner", type: "text", label: "My accountability partner (name)", optional: true }] },
+  { id: "FEEDBACK", short: "Feedback", title: "Workshop Feedback", session: "Closing", type: "assessment",
+    desc: "Your feedback shapes the next module. 2 minutes.",
+    fields: [{ key: "fb", type: "likert", items: ["The workshop was relevant to my daily work at Al Munajem.", "The cases and examples reflected our real market.", "I can apply the tools with my team next week.", "The facilitator challenged my thinking.", "The balance of theory and practice was right."], scale: ["Strongly disagree", "Disagree", "Neutral", "Agree", "Strongly agree"] },
+      { key: "nps", type: "range", label: "How likely are you to recommend this workshop to a colleague? (0–10)", min: 0, max: 10, step: 1 },
+      { key: "best", type: "textarea", label: "The most useful part was…", optional: true }, { key: "improve", type: "textarea", label: "One thing to improve…", optional: true }] }
+];
+
+// number the assessments in order -> ?i=N deep links
+const LIST = []; let counter = 0;
+DEFS.forEach(d => { if (!d.group) { d.n = ++counter; if (d.type === "poll" && !d.session) d.session = d.title.split(": ")[1]; LIST.push(d); } });
+// open-text poll question support
+LIST.forEach(d => d.fields.forEach(f => { if (f.type === "choice" && !f.options) f.type = "text"; }));
+
+/* ============================================================
+   4. Storage helpers (per-device conveniences only)
+   ============================================================ */
+const store = {
+  get(k, def) { try { const v = localStorage.getItem("am_" + k); return v ? JSON.parse(v) : def; } catch (e) { return def; } },
+  set(k, v) { try { localStorage.setItem("am_" + k, JSON.stringify(v)); } catch (e) {} }
+};
+let participant = store.get("participant", null);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const $ = id => document.getElementById(id);
+const connected = () => /^https:\/\/script\.google\.com\//.test(SCRIPT_URL);
+
+function renderWho() {
+  $("whoBox").innerHTML = participant ? `<b>${esc(participant.name)}</b><br>${esc(participant.region)} · ${esc(shortRole(participant.role))}` : "";
+}
+function shortRole(r) { const m = String(r).match(/\(([^)]+)\)/); return m ? m[1] : r; }
+
+/* ============================================================
+   5. Router
+   ============================================================ */
+function route() {
+  const qs = new URLSearchParams(location.search);
+  const h = location.hash.replace("#", "");
+  const i = parseInt(h.startsWith("a") ? h.slice(1) : qs.get("i"), 10);
+  renderWho();
+  if (!participant || h === "me") return viewParticipant(i);
+  if (i && LIST[i - 1]) return viewAssessment(LIST[i - 1]);
+  viewHome();
+}
+window.addEventListener("hashchange", route);
+$("whoBox").addEventListener("click", () => { location.hash = "me"; });
+
+/* ============================================================
+   6. Views
+   ============================================================ */
+function viewParticipant(nextI) {
+  const p = participant || {};
+  $("app").innerHTML = `
+    <h1>Welcome</h1>
+    <p class="lead">Sales Execution Mindset · 2-day workshop for Al Munajem sales leaders. Enter your details once; they are attached to every assessment you submit.</p>
+    <div class="card">
+      <label class="f" for="pName">Full name</label><input type="text" id="pName" value="${esc(p.name || "")}" autocomplete="name">
+      <label class="f" for="pRole">Role</label><select id="pRole"><option value="">Select…</option>${ROLES.map(r => `<option ${p.role === r ? "selected" : ""}>${esc(r)}</option>`).join("")}</select>
+      <label class="f" for="pRegion">Region / channel</label><select id="pRegion"><option value="">Select…</option>${REGIONS.map(r => `<option ${p.region === r ? "selected" : ""}>${esc(r)}</option>`).join("")}</select>
+      <label class="f" for="pTeam">Workshop team <small>(for group work and the Capstone)</small></label><select id="pTeam"><option value="">Select…</option>${TEAMS.map(r => `<option ${p.team === r ? "selected" : ""}>${esc(r)}</option>`).join("")}</select>
+      <div class="actions"><button class="btn" id="pSave">Continue</button></div>
+      <p class="hint" id="pErr"></p>
+    </div>`;
+  $("pSave").onclick = () => {
+    const v = { name: $("pName").value.trim(), role: $("pRole").value, region: $("pRegion").value, team: $("pTeam").value };
+    if (!v.name || !v.role || !v.region) { $("pErr").textContent = "Please enter your name, role and region."; $("pErr").style.color = "var(--red)"; return; }
+    participant = v; store.set("participant", v);
+    if (location.hash === "#me") history.replaceState(null, "", location.pathname + location.search);
+    if (nextI && LIST[nextI - 1]) viewAssessment(LIST[nextI - 1]); else route();
+    renderWho();
+  };
+}
+
+function viewHome() {
+  const done = store.get("done", {});
+  let html = `<h1>Workshop Assessments & Activities</h1>
+    <p class="lead">Open the item the facilitator announces. Your answers go straight to the workshop results sheet.</p>`;
+  const outbox = store.get("outbox", []);
+  if (outbox.length && connected()) html += `<div class="banner warn">${outbox.length} submission(s) waiting to be sent. <a href="#" id="flushNow">Send now</a></div>`;
+  let open = false;
+  DEFS.forEach(d => {
+    if (d.group) { if (open) html += `</div>`; html += `<h2>${esc(d.group)}</h2>${d.note ? `<p class="hint" style="margin-top:-6px">${esc(d.note)}</p>` : ""}<div class="grid">`; open = true; return; }
+    const tag = { poll: '<span class="tag poll">Poll</span>', tool: '<span class="tag tool">Activity</span>', team: '<span class="tag team">Team</span>', assessment: '<span class="tag">Assessment</span>' }[d.type];
+    html += `<a class="item ${done[d.id] ? "done" : ""}" href="?i=${d.n}"><div class="num">${done[d.id] ? "✓" : d.n}</div><div><div class="t">${esc(d.title)}</div><div class="s">${tag}${esc(d.session || "")}</div></div></a>`;
+  });
+  if (open) html += `</div>`;
+  $("app").innerHTML = html;
+  const fl = $("flushNow"); if (fl) fl.onclick = e => { e.preventDefault(); flushOutbox().then(viewHome); };
+}
+
+/* ---------- field renderers ---------- */
+function segHTML(name, values, labels, opts) {
+  return `<div class="seg ${opts ? "opts" : ""}" data-name="${name}">${values.map((v, i) => `<button type="button" data-v="${esc(v)}">${esc(labels ? labels[i] : v)}</button>`).join("")}</div>`;
+}
+function fieldHTML(f) {
+  const req = f.optional ? ` <small>(optional)</small>` : "";
+  switch (f.type) {
+    case "text": return `<label class="f" for="${f.key}">${esc(f.label)}${req}</label><input type="text" id="${f.key}" data-k="${f.key}" placeholder="${esc(f.ph || "")}">`;
+    case "textarea": return `<label class="f" for="${f.key}">${esc(f.label)}${req}</label><textarea id="${f.key}" data-k="${f.key}"></textarea>`;
+    case "number": return `<label class="f" for="${f.key}">${esc(f.label)}${req}</label><input type="number" id="${f.key}" data-k="${f.key}" min="${f.min}" max="${f.max}" inputmode="numeric">`;
+    case "range": return `<label class="f">${esc(f.label)}</label><div class="range"><input type="range" data-k="${f.key}" min="${f.min}" max="${f.max}" step="${f.step}" value="${Math.round((f.min + f.max) / 2)}" data-touched="0"><output>–</output></div>`;
+    case "choice": return `<div class="q" data-q="${f.key}"><div class="qt">${esc(f.label)}</div>${segHTML(f.key, f.options, null, f.options.some(o => o.length > 14))}</div>`;
+    case "likert": return f.items.map((it, i) => `<div class="q" data-q="${f.key}_${i + 1}"><div class="qt"><span class="qn">${i + 1}.</span>${esc(it)}</div>${segHTML(f.key + "_" + (i + 1), [1, 2, 3, 4, 5], ["1", "2", "3", "4", "5"])}<div class="scale-ends"><span>${esc(f.scale[0])}</span><span>${esc(f.scale[4])}</span></div></div>`).join("");
+    case "scoregrid":
+      return f.rows.map((r, i) => `<div class="q" data-q="${f.key}_${i + 1}"><div class="qt"><span class="qn">${i + 1}.</span>${esc(r)}</div>${f.cols.map((c, j) => {
+        const nm = `${f.key}_${i + 1}_${j + 1}`;
+        const lab = f.cols.length > 1 ? `<div class="hint" style="margin:6px 0 4px">${esc(c)}</div>` : "";
+        if (f.seg) { const vals = []; for (let v = f.min; v <= f.max; v += f.step) vals.push(v); return lab + segHTML(nm, vals); }
+        if (f.input === "number") return lab + `<input type="number" data-k="${nm}" min="${f.min}" max="${f.max}" inputmode="numeric" style="max-width:160px">`;
+        return lab + `<div class="range"><input type="range" data-k="${nm}" min="${f.min}" max="${f.max}" step="${f.step}" value="${Math.round((f.min + f.max) / 2 / f.step) * f.step}" data-touched="0"><output>–</output></div>`;
+      }).join("")}${f.evidence ? `<input type="text" data-k="${f.key}_${i + 1}_ev" placeholder="Evidence for this score" style="margin-top:8px">` : ""}</div>`).join("");
+    case "selectgrid":
+      return `<div class="scroll"><table class="g"><tr><th>Decision</th><th>Who decides</th>${f.withLimit ? "<th>Recommended limit</th>" : ""}</tr>${f.rows.map((r, i) => `<tr data-q="${f.key}_${i + 1}"><td>${esc(r)}</td><td><select data-k="${f.key}_${i + 1}"><option value="">Select…</option>${f.options.map(o => `<option>${esc(o)}</option>`).join("")}</select></td>${f.withLimit ? `<td><input type="text" data-k="${f.key}_${i + 1}_limit" data-opt="1" placeholder="optional"></td>` : ""}</tr>`).join("")}</table></div>`;
+    case "rows": {
+      const n = f.rows; let h = `<div class="scroll"><table class="g"><tr><th></th>${f.cols.map(c => `<th>${esc(c.label)}</th>`).join("")}</tr>`;
+      for (let r = 1; r <= n; r++) {
+        const lab = f.fixedLabels ? f.fixedLabels[r - 1] : `${f.rowLabel} ${r}`;
+        h += `<tr data-q="${f.key}_${r}"><td><b>${esc(lab)}</b>${(f.minRows && r > f.minRows) ? '<div class="hint">optional</div>' : ""}</td>${f.cols.map(c => `<td>${c.type === "select" ? `<select data-k="${f.key}_${r}_${c.key}"><option value="">…</option>${c.options.map(o => `<option>${esc(o)}</option>`).join("")}</select>` : `<input type="text" data-k="${f.key}_${r}_${c.key}">`}</td>`).join("")}</tr>`;
+      }
+      return h + `</table></div>`;
+    }
+  }
+  return "";
+}
+
+function viewAssessment(d) {
+  const done = store.get("done", {});
+  $("app").innerHTML = `<a class="back" href="${location.pathname}">← All assessments</a>
+    <div class="meta">#${d.n} · ${esc(d.session || "")}</div>
+    <h1>${esc(d.title)}</h1><p class="lead">${esc(d.desc || "")}</p>
+    ${done[d.id] ? `<div class="banner ok">You already submitted this. Submitting again adds a new response; the latest one counts.</div>` : ""}
+    ${d.type === "team" ? `<div class="banner ok">Team submission for <b>${esc(participant.team || "your team")}</b>. One person submits for the whole team.</div>` : ""}
+    <form id="form" class="card" novalidate>${d.fields.map(fieldHTML).join("")}
+      <div class="actions"><button class="btn" type="submit" id="submitBtn">Submit</button></div>
+      <p class="hint" id="formMsg"></p></form><div id="resultBox"></div>`;
+  const form = $("form");
+  form.querySelectorAll(".seg").forEach(seg => seg.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    seg.querySelectorAll("button").forEach(x => x.classList.remove("on")); b.classList.add("on");
+    const q = seg.closest(".q,tr"); if (q) q.classList.remove("missing");
+  }));
+  form.querySelectorAll('input[type=range]').forEach(r => {
+    const o = r.parentElement.querySelector("output");
+    r.addEventListener("input", () => { r.dataset.touched = "1"; o.textContent = r.value + (rangeUnit(d, r) || ""); const q = r.closest(".q"); if (q) q.classList.remove("missing"); });
+  });
+  form.addEventListener("submit", e => { e.preventDefault(); submit(d); });
+  window.scrollTo(0, 0);
+}
+function rangeUnit(d, r) { const f = d.fields.find(f => r.dataset.k.startsWith(f.key)); return f && f.unit ? f.unit : ""; }
+
+/* ---------- collect answers ---------- */
+function segVal(name) { const b = document.querySelector(`.seg[data-name="${name}"] button.on`); return b ? b.dataset.v : ""; }
+function inVal(k) { const el = document.querySelector(`[data-k="${k}"]`); if (!el) return ""; if (el.type === "range") return el.dataset.touched === "1" ? Number(el.value) : ""; return el.value.trim(); }
+const numify = v => (v !== "" && !isNaN(v) ? Number(v) : v);
+
+function collect(d) {
+  const out = [], missing = [];
+  const add = (key, label, value, required, qsel) => { out.push({ key, label, value }); if (required && (value === "" || value == null)) missing.push(qsel); };
+  d.fields.forEach(f => {
+    switch (f.type) {
+      case "text": case "textarea": case "number": add(f.key, f.label, numify(inVal(f.key)), !f.optional, `[data-k="${f.key}"]`); break;
+      case "range": add(f.key, f.label, inVal(f.key), true, `[data-k="${f.key}"]`); break;
+      case "choice": add(f.key, f.label, segVal(f.key), !f.optional, `[data-q="${f.key}"]`); break;
+      case "likert": f.items.forEach((it, i) => add(`${f.key}_${i + 1}`, `Q${String(i + 1).padStart(2, "0")}. ${it}`, numify(segVal(`${f.key}_${i + 1}`)), true, `[data-q="${f.key}_${i + 1}"]`)); break;
+      case "scoregrid": f.rows.forEach((r, i) => {
+        f.cols.forEach((c, j) => { const nm = `${f.key}_${i + 1}_${j + 1}`; const v = f.seg ? numify(segVal(nm)) : numify(inVal(nm)); add(nm, (f.short ? f.short[i] : r) + (f.cols.length > 1 || f.unit ? ` [${c}]` : ""), v, true, `[data-q="${f.key}_${i + 1}"]`); });
+        if (f.evidence) add(`${f.key}_${i + 1}_ev`, (f.short ? f.short[i] : r) + " [Evidence]", inVal(`${f.key}_${i + 1}_ev`), false);
+      }); break;
+      case "selectgrid": f.rows.forEach((r, i) => { add(`${f.key}_${i + 1}`, r, inVal(`${f.key}_${i + 1}`), true, `[data-q="${f.key}_${i + 1}"]`); if (f.withLimit) add(`${f.key}_${i + 1}_limit`, r + " [Limit]", inVal(`${f.key}_${i + 1}_limit`), false); }); break;
+      case "rows": for (let r = 1; r <= f.rows; r++) {
+        const lab = f.fixedLabels ? f.fixedLabels[r - 1] : `${f.rowLabel} ${r}`;
+        const requiredRow = f.fixedLabels ? true : r <= (f.minRows || f.rows);
+        f.cols.forEach((c, ci) => add(`${f.key}_${r}_${c.key}`, `${lab} [${c.label}]`, inVal(`${f.key}_${r}_${c.key}`), requiredRow && ci === 0, `[data-q="${f.key}_${r}"]`));
+      } break;
+    }
+  });
+  return { out, missing };
+}
+
+/* ---------- scoring ---------- */
+function score(d, ans) {
+  const v = k => { const a = ans.find(x => x.key === k); return a ? Number(a.value) : NaN; };
+  if (d.result === "self15") {
+    const total = SELF15.reduce((s, _, i) => s + v("items_" + (i + 1)), 0);
+    const profile = total >= 60 ? "Execution Leader" : total >= 45 ? "Execution Manager" : total >= 30 ? "Target Chaser" : "Firefighter";
+    return [{ key: "total", label: "Total score (15–75)", value: total }, { key: "profile", label: "Profile", value: profile }];
+  }
+  if (d.result === "statelive") {
+    const gaps = [1, 2, 3, 4].map(i => v(`sl_${i}_1`) - v(`sl_${i}_2`));
+    const names = ["Way to play", "Capabilities system", "Product & service fit", "Coherence"];
+    const mx = Math.max(...gaps); return [{ key: "widest", label: "Widest Say–Do gap", value: names[gaps.indexOf(mx)] + " (" + mx + ")" },
+      ...names.map((n, i) => ({ key: "gap" + (i + 1), label: "Gap: " + n, value: gaps[i] }))];
+  }
+  if (d.result === "links") {
+    const s = [1, 2, 3, 4].map(i => v(`lk_${i}_1`)); const mn = Math.min(...s);
+    return [{ key: "weakest", label: "Weakest link", value: "Link " + (s.indexOf(mn) + 1) + " (" + mn + ")" }, { key: "avg", label: "Average alignment (1–5)", value: Math.round(s.reduce((a, b) => a + b, 0) / 4 * 10) / 10 }];
+  }
+  if (d.result === "caps") {
+    const f = d.fields[0]; const fix = [];
+    f.short.forEach((n, i) => { const p = v(`cap_${i + 1}_1`), im = v(`cap_${i + 1}_2`); if (im >= 5 && p < 5) fix.push({ n, gap: im - p }); });
+    fix.sort((a, b) => b.gap - a.gap);
+    return [{ key: "fixfirst", label: "Fix First capabilities", value: fix.map(x => x.n).join(", ") || "None" }];
+  }
+  if (d.result === "store") {
+    const vals = d.fields[0].rows.map((_, i) => v(`s_${i + 1}_1`)); const avg = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
+    return [{ key: "avg", label: "Average compliance (%)", value: avg }, { key: "weakest", label: "Weakest element", value: d.fields[0].rows[vals.indexOf(Math.min(...vals))].split(":")[0] }];
+  }
+  if (d.id === "PANEL") { const s = [1, 2, 3, 4, 5, 6].map(i => v(`sc_${i}_1`)); return [{ key: "total", label: "Panel total (6–30)", value: s.reduce((a, b) => a + b, 0) }]; }
+  return [];
+}
+
+/* ---------- submit ---------- */
+function submit(d) {
+  const { out, missing } = collect(d);
+  document.querySelectorAll(".missing").forEach(x => x.classList.remove("missing"));
+  if (missing.length) {
+    missing.forEach(sel => { const el = document.querySelector(sel); const box = el && (el.closest(".q,tr") || el); if (box) box.classList.add("missing"); });
+    const first = document.querySelector(missing[0]); if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
+    $("formMsg").textContent = `Please complete the ${missing.length} highlighted item(s).`; $("formMsg").style.color = "var(--red)"; return;
+  }
+  const scores = score(d, out);
+  const payload = { assessmentNo: d.n, assessmentId: d.id, assessment: d.short, title: d.title, session: d.session || "", type: d.type,
+    submittedAt: new Date().toISOString(), participant: participant, answers: out, scores: scores };
+  $("submitBtn").disabled = true; $("formMsg").textContent = "Sending…"; $("formMsg").style.color = "var(--muted)";
+  send(payload).then(sent => {
+    const done = store.get("done", {}); done[d.id] = new Date().toISOString(); store.set("done", done);
+    const last = store.get("answers", {}); last[d.id] = { out, scores }; store.set("answers", last);
+    $("formMsg").textContent = ""; $("form").style.display = "none";
+    showResult(d, out, scores, sent);
+  });
+}
+function send(payload) {
+  if (!connected()) { queue(payload); return Promise.resolve(false); }
+  return fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
+    .then(() => true).catch(() => { queue(payload); return false; });
+}
+function queue(p) { const ob = store.get("outbox", []); ob.push(p); store.set("outbox", ob); }
+function flushOutbox() {
+  const ob = store.get("outbox", []); if (!ob.length || !connected()) return Promise.resolve();
+  store.set("outbox", []);
+  return ob.reduce((pr, p) => pr.then(() => send(p)), Promise.resolve());
+}
+
+/* ---------- results ---------- */
+function showResult(d, ans, scores, sent) {
+  const v = k => { const a = ans.find(x => x.key === k); return a ? Number(a.value) : NaN; };
+  const status = sent ? "Your answers were sent to the workshop results sheet." : "Your answers have been saved.";
+  let h = `<div class="result"><h3>Thank you, ${esc(participant.name.split(" ")[0])}</h3><p>${status}</p>`;
+  if (d.result === "self15") {
+    const total = scores[0].value; const low = SELF15.map((t, i) => ({ t, s: v("items_" + (i + 1)) })).sort((a, b) => a.s - b.s).slice(0, 3);
+    h += `<div class="big">${total} / 75</div><p><b>${esc(scores[1].value)}</b></p><p>Your three lowest-scoring statements, your focus areas:</p><ul>${low.map(x => `<li>${esc(x.t)} (${x.s})</li>`).join("")}</ul>`;
+    const other = store.get("answers", {})[d.id === "PRE" ? "POST" : "PRE"];
+    if (other && d.id === "POST") { const pre = other.scores[0].value; h += `<p style="margin-top:10px">Pre-assessment: <b>${pre}</b> → now: <b>${total}</b> (${total - pre >= 0 ? "+" : ""}${total - pre})</p>`; }
+  } else if (scores.length) {
+    h += scores.slice(0, 2).map(s => `<p>${esc(s.label)}: <b>${esc(s.value)}</b></p>`).join("");
+  }
+  h += `</div>`;
+  if (d.result === "statelive") h += chartBox("Your Say–Do gap", barsSVG(["Way to play", "Capabilities", "Product fit", "Coherence"], [[1, 2, 3, 4].map(i => v(`sl_${i}_1`)), [1, 2, 3, 4].map(i => v(`sl_${i}_2`))], ["State it", "Live it"], 5));
+  if (d.result === "links") h += chartBox("Your alignment chain", hbarSVG(["1 · Purpose → Strategy", "2 · Strategy → Capability", "3 · Capability → Resources", "4 · Resources → Systems"], [1, 2, 3, 4].map(i => v(`lk_${i}_1`)), 5));
+  if (d.result === "caps") h += chartBox("Your Capability Priority Map", mapSVG(d.fields[0].short.map((n, i) => ({ n, x: v(`cap_${i + 1}_1`), y: v(`cap_${i + 1}_2`) }))));
+  if (d.result === "store") h += chartBox("Perfect Store compliance (estimate)", hbarSVG(d.fields[0].rows.map(r => r.split(":")[0]), d.fields[0].rows.map((_, i) => v(`s_${i + 1}_1`)), 100, "%"));
+  h += `<div class="actions"><a class="btn" href="${location.pathname}">Back to all assessments</a>${d.n < LIST.length ? `<a class="btn secondary" href="?i=${d.n + 1}">Next: ${esc(LIST[d.n].short)} →</a>` : ""}</div>`;
+  $("resultBox").innerHTML = h; window.scrollTo(0, 0);
+}
+function chartBox(t, svg) { return `<div class="chartbox"><h3>${esc(t)}</h3>${svg}${t.indexOf("Priority Map") > -1 ? `<p class="hint">Red = Fix First: important to the strategy, weak today.</p>` : ""}</div>`; }
+function barsSVG(cats, series, names, max) {
+  const W = 420, H = 280, L = 28, B = 40, T = 30, cw = (W - L - 6) / cats.length, bw = cw * 0.34, cols = ["#2E5E3F", "#D9A441"];
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Bar chart" style="font-family:inherit">`;
+  for (let g = 0; g <= max; g++) { const y = H - B - (g / max) * (H - B - T); s += `<line x1="${L}" x2="${W - 10}" y1="${y}" y2="${y}" stroke="#E3EAE4"/><text x="${L - 8}" y="${y + 4}" font-size="12" text-anchor="end" fill="#5F6F64">${g}</text>`; }
+  cats.forEach((c, i) => { series.forEach((ser, k) => { const val = ser[i], h = (val / max) * (H - B - T), x = L + i * cw + cw / 2 - bw + k * bw, y = H - B - h;
+    s += `<rect x="${x + 2}" y="${y}" width="${bw - 4}" height="${h}" rx="3" fill="${cols[k]}"/><text x="${x + bw / 2}" y="${y - 5}" font-size="13" font-weight="700" text-anchor="middle" fill="#1E2A22">${val}</text>`; });
+    s += `<text x="${L + i * cw + cw / 2}" y="${H - B + 20}" font-size="13" text-anchor="middle" fill="#1E2A22">${esc(c)}</text>`; });
+  s += names.map((n, k) => `<rect x="${L + k * 110}" y="4" width="13" height="13" rx="2" fill="${cols[k]}"/><text x="${L + k * 110 + 19}" y="15" font-size="13" fill="#1E2A22">${esc(n)}</text>`).join("");
+  return s + `</svg>`;
+}
+function hbarSVG(cats, vals, max, unit) {
+  const W = 420, rowH = 36, L = 170, H = cats.length * rowH + 10; let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Bar chart">`;
+  const mn = Math.min(...vals);
+  cats.forEach((c, i) => { const y = 6 + i * rowH, w = (vals[i] / max) * (W - L - 50);
+    s += `<text x="${L - 8}" y="${y + 18}" font-size="12.5" text-anchor="end" fill="#1E2A22">${esc(c)}</text><rect x="${L}" y="${y + 4}" width="${W - L - 50}" height="20" rx="4" fill="#F1F7F2"/><rect x="${L}" y="${y + 4}" width="${Math.max(w, 2)}" height="20" rx="4" fill="${vals[i] === mn ? "#A8412F" : "#2E5E3F"}"/><text x="${L + w + 6}" y="${y + 18}" font-size="13" font-weight="700" fill="#1E2A22">${vals[i]}${unit || ""}</text>`; });
+  return s + `</svg>`;
+}
+function mapSVG(pts) {
+  const W = 420, H = 400, L = 30, T = 8, R = 8, B = 30, pw = W - L - R, ph = H - T - B;
+  const X = x => L + x / 10 * pw, Y = y => T + (1 - y / 10) * ph;
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Capability priority map">`;
+  s += `<rect x="${L}" y="${T}" width="${pw / 2}" height="${ph / 2}" fill="#FBEDEA"/><rect x="${L + pw / 2}" y="${T}" width="${pw / 2}" height="${ph / 2}" fill="#DCEBDF"/><rect x="${L}" y="${T + ph / 2}" width="${pw}" height="${ph / 2}" fill="#F4F6F4"/>`;
+  s += `<text x="${L + 8}" y="${T + 16}" font-size="12" font-weight="700" fill="#A8412F">FIX FIRST</text><text x="${L + pw - 8}" y="${T + 16}" font-size="12" font-weight="700" fill="#2E5E3F" text-anchor="end">PROTECT</text><text x="${L + 8}" y="${T + ph / 2 + 16}" font-size="12" font-weight="700" fill="#5F6F64">MONITOR</text><text x="${L + pw - 8}" y="${T + ph / 2 + 16}" font-size="12" font-weight="700" fill="#5F6F64" text-anchor="end">DON'T OVER-INVEST</text>`;
+  s += `<text x="${L + pw / 2}" y="${H - 8}" font-size="12" text-anchor="middle" fill="#5F6F64">Current performance (0–10)</text><text transform="translate(14 ${T + ph / 2}) rotate(-90)" font-size="12" text-anchor="middle" fill="#5F6F64">Importance to strategy (0–10)</text>`;
+  pts.forEach(p => { const fix = p.y >= 5 && p.x < 5; s += `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="6.5" fill="${fix ? "#A8412F" : "#1F3D2B"}" stroke="#fff" stroke-width="1.5"/><text x="${X(p.x) + (p.x > 6 ? -10 : 10)}" y="${Y(p.y) + 4}" font-size="12.5" text-anchor="${p.x > 6 ? "end" : "start"}" fill="#1E2A22">${esc(p.n)}</text>`; });
+  return s + `</svg>`;
+}
+
+/* ============================================================
+   7. Start
+   ============================================================ */
+flushOutbox();
+route();
+</script>
+</body>
+</html>
